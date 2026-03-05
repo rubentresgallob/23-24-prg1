@@ -1,0 +1,131 @@
+import java.util.Scanner;
+
+class AdivinadorNumeros {
+
+    private static final int NUMERO_DE_TARJETAS = 7;
+    private static final int RESPUESTA_AFIRMATIVA = 1;
+    
+    private static final String[][] TARJETAS = {
+        {
+            "| 1  21  41  61  81 |",
+            "| 3  23  43  63  83 |",
+            "| 5  25  45  65  85 |",
+            "| 7  27  47  67  87 |",
+            "| 9  29  49  69  89 |",
+            "|11  31  51  71  91 |",
+            "|13  33  53  73  93 |",
+            "|15  35  55  75  95 |",
+            "|17  37  57  77  97 |",
+            "|19  39  59  79  99 |"
+        },
+        {
+            "| 2  22  42  62  82 |",
+            "| 3  23  43  63  83 |",
+            "| 6  26  46  66  86 |",
+            "| 7  27  47  67  87 |",
+            "| 10  30  50  70  90|",
+            "|11  31  51  71  91 |",
+            "|14  34  54  74  94 |",
+            "|15  35  55  75  95 |",
+            "|18  38  58  78  98 |",
+            "|19  39  59  79  99 |"
+        },
+        {
+            "| 4  22  44  62  84 |",
+            "| 5  23  45  63  85 |",
+            "| 6  28  46  68  86 |",
+            "| 7  29  47  69  87 |",
+            "| 12  30  52  70  92|",
+            "|13  31  53  71  93 |",
+            "|14  36  54  76  94 |",
+            "|15  37  55  77  95 |",
+            "|20  38  60  78     |",
+            "|21  39  61  79     |"
+        },
+        {
+            "| 8  26  44  62  88 |",
+            "| 9  27  45  63  89 |",
+            "|10  28  46  72  90 |",
+            "|11  29  47  73  91 |",
+            "|12  30  56  64  92 |",
+            "|13  31  57  75  93 |",
+            "|14  40  58  76  94 |",
+            "|15  41  59  77  95 |",
+            "|24  42  60  79     |",
+            "|25  43  61  79     |"
+        },
+        {
+            "|16  26  52  62  88 |",
+            "|17  27  53  63  89 |",
+            "|18  28  54  80  90 |",
+            "|19  29  55  81  91 |",
+            "|20  30  56  81  92 |",
+            "|21  31  57  83  93 |",
+            "|22  48  58  84  94 |",
+            "|23  49  59  85  95 |",
+            "|24  50  60  86     |",
+            "|25  51  61  87     |"
+        },
+        {
+            "|32  42  52  62|",
+            "|33  43  53  63|",
+            "|34  44  54  99|",
+            "|35  45  55    |",
+            "|36  46  56    |",
+            "|37  47  57    |",
+            "|38  48  58    |",
+            "|39  49  59    |",
+            "|40  50  60    |",
+            "|41  51  61    |"
+        },
+        {
+            "|64  74  84  94|",
+            "|65  75  85  95|",
+            "|66  76  86  96|",
+            "|67  77  87  97|",
+            "|68  78  88  98|",
+            "|69  79  89  99|",
+            "|70  80  90    |",
+            "|71  81  91    |",
+            "|72  82  92    |",
+            "|73  83  93    |"
+        }
+    };
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int numeroPensado = ejecutarAdivinacion(scanner);
+        System.out.println("El numero que has pensado es " + numeroPensado);
+        scanner.close();
+    }
+
+    private static int ejecutarAdivinacion(Scanner scanner) {
+        int numeroPensado = 0;
+        
+        for (int indiceTarjeta = 0; indiceTarjeta < NUMERO_DE_TARJETAS; indiceTarjeta++) {
+            int valorPotenciaDeDos = (int) Math.pow(2, indiceTarjeta);
+            
+            mostrarTarjeta(indiceTarjeta);
+            
+            if (preguntarSiNumeroEstaEnTarjeta(scanner, indiceTarjeta + 1)) {
+                numeroPensado += valorPotenciaDeDos;
+            }
+        }
+        
+        return numeroPensado;
+    }
+
+    private static void mostrarTarjeta(int indiceTarjeta) {
+        System.out.println("+----+");
+        for (String fila : TARJETAS[indiceTarjeta]) {
+            System.out.println(fila);
+        }
+        System.out.println("+----+");
+    }
+
+    private static boolean preguntarSiNumeroEstaEnTarjeta(Scanner scanner, int numeroTarjeta) {
+        System.out.print("Dime (1 SI / 2 NO) si esta en la tarjeta numero " + numeroTarjeta + ": ");
+        int respuesta = scanner.nextInt();
+        return respuesta == RESPUESTA_AFIRMATIVA;
+    }
+}
